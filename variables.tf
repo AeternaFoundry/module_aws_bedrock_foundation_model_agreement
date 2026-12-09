@@ -6,12 +6,19 @@ Required:
     - offer_token
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
     model_id    = string
     offer_token = string
     region      = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
